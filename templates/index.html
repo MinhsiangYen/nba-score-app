@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NBA 比分查詢</title>
+</head>
+<body style="text-align:center; font-family:sans-serif;">
+
+<h1>🏀 NBA 比分查詢</h1>
+
+<input type="date" id="date">
+<button onclick="getScores()">查詢</button>
+
+<div id="results"></div>
+
+<script>
+async function getScores() {
+    const date = document.getElementById('date').value;
+    const res = await fetch(`/api/scores?date=${date}`);
+    const data = await res.json();
+
+    const container = document.getElementById('results');
+    container.innerHTML = "";
+
+    data.forEach(game => {
+        container.innerHTML += `
+            <p>${game.away} ${game.away_score} - ${game.home_score} ${game.home}</p>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
